@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#e3d3cb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guess the Ethnicity</title>
+<title>Global Face Blindness Screening</title>
 <meta name="description" content="One face, front and side. Four lookalike options. 12 rounds.">
-<meta property="og:title" content="Guess the Ethnicity">
+<meta property="og:title" content="Global Face Blindness Screening">
 <meta property="og:description" content="One face, front and side. Four lookalike options. 12 rounds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,11 @@
 <style>
 /* One screen, never scrolls: rank, score, a panel whose radar takes the leftover height, then save / try. */
 html, body { height: 100%; overflow: hidden; }
+body { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
 .brag { height: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; text-align: center; position: relative; }
 .brag .lang { position: absolute; right: 0; top: 0; }
-.brag .kicker { font: 800 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
-.brag .rank { font-size: clamp(30px, 7vh, 48px); }
+.brag .kicker { font: 800 12px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 52px 0; }
+.brag .rank { font-size: clamp(24px, 4.6vh, 38px); }
 .brag .score { font: 700 clamp(60px, 15vh, 112px)/.9 var(--display); font-variant-numeric: tabular-nums; color: var(--fg); text-shadow: 0 4px 0 rgba(255,250,247,.8); }
 .brag .score small { display: block; font: 700 14px var(--body); color: var(--muted); margin-top: 6px; text-shadow: none; }
 .brag .panel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
@@ -27,7 +28,7 @@ html, body { height: 100%; overflow: hidden; }
 .brag .radar { flex: 1 1 0; min-height: 0; width: 100%; max-width: none; height: 100%; }
 .brag .line { color: var(--muted); margin: 0; font-size: 15px; font-weight: 700; }
 .brag .row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
-.brag .btn { font-size: 17px; padding: 14px 10px; }
+.brag .btn { font-size: 16px; padding: 14px 10px; white-space: nowrap; }
 .brag .fine { font-size: 11px; color: var(--muted); margin: 0; }
 </style>
 </head>
@@ -43,7 +44,6 @@ html, body { height: 100%; overflow: hidden; }
     <p class="line" id="line"></p>
   </div>
   <div class="row"><button class="btn" id="save" type="button" hidden></button><a class="btn ghost" id="try" href="index.html"></a></div>
-  <p class="fine" id="fine"></p>
 </div>
 <script src="i18n.js"></script>
 <script src="common.js"></script>
@@ -54,7 +54,7 @@ let lang = LANG.get();
 function render() {
   const T = I18N[lang];
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  $('lang').textContent = T.toggle; $('kicker').textContent = T.kicker; $('fine').textContent = T.fine; $('try').textContent = T.tryIt;
+  $('lang').textContent = T.toggle; $('kicker').textContent = T.kicker; $('try').textContent = T.tryIt;
   $('try').href = 'index.html?l=' + lang;
   if (!r) { $('rank').textContent = T.cardHook; $('line').textContent = T.cardBlurb; document.title = T.titlePlain; return; }
   const acc = Math.round(r.hits / r.total * 100), rank = T.ranks[GTE.tierKey(acc)];

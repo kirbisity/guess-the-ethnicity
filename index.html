@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#e3d3cb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guess the Ethnicity</title>
+<title>Global Face Blindness Screening</title>
 <meta name="description" content="One face, front and side. Four lookalike options. 12 rounds. How well do you read faces?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <body>
 <main>
   <div class="top">
-    <h1 id="title"></h1>
+    <div><h1 id="title"></h1><p class="tagline" id="tagline"></p></div>
     <div class="hud">
       <span id="hud" hidden><span id="tRound"></span> <b id="round">1</b>/12</span>
       <button class="lang" id="lang" type="button" aria-label="Switch language"></button>
@@ -30,6 +30,7 @@
       <div><b>+25</b><span id="tPerStreak"></span></div>
     </div>
     <button class="btn wide" id="start" type="button"></button>
+    <p class="fine" id="tDisclaimer"></p>
   </section>
 
   <section class="card" id="play" hidden>
@@ -46,6 +47,7 @@
   </section>
 
   <section class="card result" id="result" hidden>
+    <p class="report"><span id="tReport"></span><span id="reportNo"></span></p>
     <p class="rank" id="rank"></p>
     <div class="big">
       <div><span id="rScore">0</span><small id="tPoints"></small></div>
@@ -63,7 +65,38 @@
     <div id="missWrap"><h2 id="tMissed"></h2><div class="misses" id="misses"></div></div>
   </section>
 </main>
-<footer id="tFooter"></footer>
+<div class="momo" id="momo" aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+    <defs>
+      <linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5e6df"/><stop offset="1" stop-color="#dcbcb2"/></linearGradient>
+      <radialGradient id="mMirror" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfdde2"/><stop offset="1" stop-color="#8fa9b2"/></radialGradient>
+    </defs>
+    <ellipse cx="60" cy="110" rx="34" ry="5" fill="rgba(60,85,95,.18)"/>
+    <g class="body-g">
+      <path class="arm-l" d="M31 80 q-11 1 -15 -8" fill="none" stroke="#d3aea3" stroke-width="7" stroke-linecap="round"/>
+      <path class="arm-r" d="M89 80 q11 1 15 -8" fill="none" stroke="#d3aea3" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="45" cy="104" rx="9" ry="5" fill="#c99b91"/><ellipse cx="75" cy="104" rx="9" ry="5" fill="#c99b91"/>
+      <path d="M18 98 C14 62 32 30 60 30 C88 30 106 62 102 98 C100 106 20 106 18 98 Z" fill="url(#mBody)"/>
+      <ellipse cx="60" cy="88" rx="24" ry="14" fill="#fbf3ef" opacity=".75"/>
+      <path d="M26 52 C38 40 82 40 94 52" fill="none" stroke="#7f9ea8" stroke-width="5" stroke-linecap="round"/>
+      <g class="mirror"><circle cx="60" cy="40" r="10" fill="url(#mMirror)" stroke="#5b7d89" stroke-width="2.5"/><circle cx="57" cy="37" r="2.6" fill="#fff"/></g>
+      <ellipse class="cheek" cx="38" cy="74" rx="6" ry="3.6" fill="#e3a9a0" fill-opacity=".55"/>
+      <ellipse class="cheek" cx="82" cy="74" rx="6" ry="3.6" fill="#e3a9a0" fill-opacity=".55"/>
+      <g class="eyes-n"><ellipse cx="46" cy="64" rx="4.2" ry="5.6" fill="#3d4549"/><ellipse cx="74" cy="64" rx="4.2" ry="5.6" fill="#3d4549"/>
+        <circle cx="47.4" cy="61.8" r="1.6" fill="#fff"/><circle cx="75.4" cy="61.8" r="1.6" fill="#fff"/></g>
+      <g class="eyes-h" fill="none" stroke="#3d4549" stroke-width="3" stroke-linecap="round"><path d="M40 66 q6 -8 12 0"/><path d="M68 66 q6 -8 12 0"/></g>
+      <g class="eyes-s"><path d="M39 60 l11 -4" stroke="#3d4549" stroke-width="2.4" stroke-linecap="round"/><path d="M81 60 l-11 -4" stroke="#3d4549" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="46" cy="66" rx="4" ry="4.4" fill="#3d4549"/><ellipse cx="74" cy="66" rx="4" ry="4.4" fill="#3d4549"/>
+        <circle cx="47" cy="64.6" r="1.3" fill="#fff"/><circle cx="75" cy="64.6" r="1.3" fill="#fff"/></g>
+      <path class="tear" d="M42 71 q-3 5 0 7 q3 -2 0 -7 z" fill="#9fc2d0"/>
+      <path class="sweat" d="M92 46 q-4 6 0 8 q4 -2 0 -8 z" fill="#b9d2db"/>
+      <path class="mouth-n" d="M54 74 q6 5 12 0" fill="none" stroke="#3d4549" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="mouth-h" d="M51 72 q9 13 18 0 z" fill="#8c4d47"/>
+      <path class="mouth-s" d="M53 79 q7 -6 14 0" fill="none" stroke="#3d4549" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="bubble off" id="bubble"></div>
+</div>
 
 <script src="data.js"></script>
 <script src="i18n.js"></script>
@@ -103,15 +136,17 @@ function applyLang() {
   $('title').innerHTML = T.title; $('lang').textContent = T.toggle;
   const txt = { tIntro: T.intro, tRounds: T.rounds, tPerBingo: T.perBingo, tPerStreak: T.perStreak, start: T.play, tRound: T.round,
     tScore: T.score, tWho: T.who, tFront: T.front, tSide: T.side, tPoints: T.points, tRate: T.rate, tStreak: T.streak,
-    share: T.share, save: T.save, card: T.card, tMissed: T.missed, tFooter: T.footer };
+    share: T.share, save: T.save, card: T.card, tMissed: T.missed, tDisclaimer: T.disclaimer, tReport: T.report, tagline: T.tagline };
   for (const [id, v] of Object.entries(txt)) $(id).textContent = v;
   $('front').alt = T.front; $('side').alt = T.side;
   if (view === 'play') { renderOptions(); if (locked) reveal(); }
   if (view === 'result') renderResult();
+  if (view === 'intro') say('idle', T.momo.hi, 0);
 }
 
 function start() {
-  rounds = buildRounds(); idx = 0; score = 0; streak = 0; best = 0; log = []; view = 'play';
+  rounds = buildRounds(); idx = 0; score = 0; streak = 0; best = 0; log = []; view = 'play'; say('idle', '', 0);
+  $('tagline').hidden = true;
   $('intro').hidden = true; $('result').hidden = true; $('play').hidden = false; $('hud').hidden = false;
   show(); window.scrollTo(0, 0);
 }
@@ -122,7 +157,7 @@ function show() {
   $('round').textContent = idx + 1; $('score').textContent = score;
   $('progress').style.width = (idx / TOTAL * 100) + '%';
   $('front').src = `faces/${r.person.id}-front.jpg`; $('side').src = `faces/${r.person.id}-side.jpg`;
-  $('stamp').classList.remove('on'); $('confetti').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true;
+  $('stamp').classList.remove('on'); $('confetti').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true; say('idle', '', 0);
   renderOptions();
   const n = rounds[idx + 1];
   if (n) for (const v of ['front', 'side']) new Image().src = `faces/${n.person.id}-${v}.jpg`;
@@ -148,6 +183,8 @@ function answer(label) {
   log.push({ r, guess: label, right });
   $('score').textContent = score;
   if (right) { $('stamp').classList.add('on'); burst(); }
+  const lines = right ? T.momo.right : T.momo.wrong;
+  say(right ? 'happy' : 'sad', lines[Math.floor(Math.random() * lines.length)], 2600);
   reveal();
   $('next').hidden = false; $('next').focus({ preventScroll: true });
 }
@@ -173,6 +210,16 @@ function burst() {
   }
 }
 
+let sayTimer;
+function say(mood, text, ms) {
+  const m = $('momo'), b = $('bubble');
+  m.classList.remove('happy', 'sad'); void m.offsetWidth;
+  if (mood !== 'idle') m.classList.add(mood);
+  b.textContent = text; b.classList.toggle('off', !text);
+  clearTimeout(sayTimer);
+  if (ms) sayTimer = setTimeout(() => { b.classList.add('off'); }, ms);
+}
+
 function next() { idx++; idx < TOTAL ? show() : finish(); }
 
 function finish() {
@@ -187,6 +234,8 @@ function finish() {
 function renderResult() {
   const { hits, byRegion } = result, acc = Math.round(hits / TOTAL * 100);
   $('rank').textContent = T.ranks[GTE.tierKey(acc)];
+  $('reportNo').textContent = 'No. ' + String(result.score * 7 + result.hits * 131 + 1000).padStart(5, '0');
+  if (acc >= 75) say('happy', T.momo.good, 0); else if (acc >= 58) say('idle', T.momo.mid, 0); else say('sad', T.momo.bad, 0);
   $('rScore').textContent = result.score; $('rAcc').textContent = acc + '%'; $('rStreak').textContent = result.best;
   const ranked = ORDER.map((r, i) => [r, byRegion[i]]).sort((a, b) => b[1] - a[1]);
   $('verdict').textContent = ranked[0][1] === ranked[5][1] ? T.verdictEven(hits, TOTAL) : T.verdict(hits, TOTAL, T.regions[ranked[0][0]], T.regions[ranked[5][0]]);
