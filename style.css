@@ -15,7 +15,7 @@
 html, body { margin: 0 }
 html { background: var(--dune-deep); }
 body { color: var(--fg); font: 16px/1.5 var(--body); min-height: 100vh; min-height: 100svh; position: relative; isolation: isolate;
-  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(132px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(160px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
 /* drifting sky: a tall gradient that slides up and down, plus two soft glows that wander */
 body::before { content: ""; position: fixed; inset: 0; z-index: -2;
   background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 16%, var(--sky-c) 30%, var(--dune) 46%, var(--dune-deep) 58%,
@@ -132,16 +132,16 @@ h2 { font-size: 20px; margin: 16px 2px 10px; }
 /* ---------- Dr. Momo ---------- */
 .momo { position: fixed; left: max(10px, env(safe-area-inset-left)); bottom: max(6px, env(safe-area-inset-bottom)); z-index: 20;
   display: flex; align-items: flex-end; gap: 4px; pointer-events: none; }
-.momo svg { width: 112px; height: 112px; overflow: visible; filter: drop-shadow(0 6px 10px rgba(60, 85, 95, .22)); }
+.momo svg { width: 144px; height: 144px; overflow: visible; filter: drop-shadow(0 6px 10px rgba(60, 85, 95, .22)); }
 .momo .bubble { font: 800 14px/1.25 var(--body); color: var(--fg); background: #fbfbfc; border-radius: 16px 16px 16px 4px; padding: 8px 12px;
-  margin-bottom: 70px; max-width: 210px; box-shadow: 0 6px 16px rgba(60,85,95,.16); transform-origin: 0 100%;
+  margin-bottom: 92px; max-width: 200px; box-shadow: 0 6px 16px rgba(60,85,95,.16); transform-origin: 0 100%;
   transition: opacity .2s, transform .25s cubic-bezier(.2,1.6,.4,1); }
 .momo .bubble.off { opacity: 0; transform: scale(.6); }
 .momo .body-g { transform-origin: 60px 104px; animation: bob 2.6s ease-in-out infinite; }
 .momo .eyes-n { transform-origin: 60px 62px; animation: blink 4.2s infinite; transform-box: view-box; }
 .momo .eyes-h, .momo .eyes-s, .momo .tear, .momo .mouth-h, .momo .mouth-s, .momo .sweat { opacity: 0; }
 .momo .arm-l { transform-origin: 30px 74px; } .momo .arm-r { transform-origin: 92px 76px; }
-.momo .fizz circle { animation: fizz 3.2s ease-in-out infinite; } .momo .fizz circle:nth-child(2) { animation-delay: -1.1s; } .momo .fizz circle:nth-child(3) { animation-delay: -2.2s; }
+.momo .fizz circle { animation: fizz 3.2s ease-in-out infinite; } .momo .fizz circle:nth-child(2) { animation-delay: -1.1s; } .momo .fizz circle:nth-child(3) { animation-delay: -2.2s; } .momo .fizz circle:nth-child(4) { animation-delay: -.6s; }
 @keyframes fizz { 0%, 100% { transform: translateY(0); opacity: .9 } 50% { transform: translateY(-6px); opacity: .5 } }
 .momo .tuft { transform-origin: 60px 30px; animation: sway 3s ease-in-out infinite; }
 @keyframes sway { 0%, 100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
@@ -166,7 +166,7 @@ h2 { font-size: 20px; margin: 16px 2px 10px; }
 @keyframes slump { to { transform: translateY(6px) scale(1.07, .88) rotate(-4deg) } }
 @keyframes tear { 0% { transform: translateY(0); opacity: 1 } 100% { transform: translateY(16px); opacity: 0 } }
 
-@media (min-width: 600px) { .views img { aspect-ratio: 480 / 430; } .peek { grid-template-columns: repeat(6, 1fr); } .misses { grid-template-columns: repeat(4, 1fr); } .momo svg { width: 120px; height: 120px; } }
+@media (min-width: 600px) { .views img { aspect-ratio: 480 / 430; } .peek { grid-template-columns: repeat(6, 1fr); } .misses { grid-template-columns: repeat(4, 1fr); } .momo svg { width: 170px; height: 170px; } .momo .bubble { margin-bottom: 110px; } }
 :lang(zh-CN) h1 { word-break: keep-all; }
 :lang(zh-CN) body { font-family: "Nunito", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
 :lang(zh-CN) h1, :lang(zh-CN) .rank, :lang(zh-CN) .big div, :lang(zh-CN) .intro .rules b { font-family: "Fredoka", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
