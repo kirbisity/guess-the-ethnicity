@@ -236,7 +236,7 @@ function burst() {
   }
 }
 
-const SFX = { correct: new Audio('sounds/correct.mp3?v=2'), wrong: new Audio('sounds/wrong.mp3?v=2') };
+const SFX = { correct: new Audio('sounds/correct.mp3?v=2'), wrong: new Audio('sounds/wrong.mp3?v=3') };
 for (const a of Object.values(SFX)) a.preload = 'auto';
 let soundOn = true;
 try { soundOn = localStorage.getItem('gte-sound') !== 'off'; } catch (e) {}
