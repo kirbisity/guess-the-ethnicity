@@ -40,6 +40,7 @@
       <figure><img id="side" alt=""><figcaption id="tSide"></figcaption></figure>
       <div class="stamp" id="stamp"><span>BINGO!</span></div>
       <div class="confetti" id="confetti"></div>
+      <div class="hello" id="hello" hidden></div>
     </div>
     <div class="qrow"><p class="q" id="tWho"></p><span class="pill"><span id="tScore"></span> <b id="score">0</b></span></div>
     <div class="opts" id="opts"></div>
@@ -115,6 +116,7 @@
 
 <script src="data.js"></script>
 <script src="i18n.js"></script>
+<script src="names.js"></script>
 <script src="common.js"></script>
 <script>
 const D = window.GAME_DATA, ORDER = GTE.REGION_ORDER;
@@ -140,7 +142,8 @@ function buildRounds() {
       ((shown.get(a) || 0) + (answers.has(a) ? .5 : 0)) - ((shown.get(b) || 0) + (answers.has(b) ? .5 : 0))).slice(0, 3);
     const options = shuffle([set.label, ...wrong]);
     options.forEach(l => shown.set(l, (shown.get(l) || 0) + 1));
-    return { person: p, answer: set.label, region: set.region, options };
+    const pool = NAMES[p.set][p.id.endsWith('-m') ? 'm' : 'w'];
+    return { person: p, answer: set.label, region: set.region, options, name: pool[Math.floor(Math.random() * pool.length)] };
   });
 }
 
@@ -172,7 +175,7 @@ function show() {
   $('round').textContent = idx + 1; $('score').textContent = score;
   $('progress').style.width = (idx / TOTAL * 100) + '%';
   $('front').src = `faces/${r.person.id}-front.jpg`; $('side').src = `faces/${r.person.id}-side.jpg`;
-  $('stamp').classList.remove('on'); $('confetti').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true; say('idle', '', 0);
+  $('stamp').classList.remove('on'); $('confetti').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true; $('hello').hidden = true; say('idle', '', 0);
   renderOptions();
   const n = rounds[idx + 1];
   if (n) for (const v of ['front', 'side']) new Image().src = `faces/${n.person.id}-${v}.jpg`;
@@ -213,6 +216,7 @@ function reveal() {
   $('msg').innerHTML = last.right ? `<span class="good">+${r.gained}${r.streak > 1 ? ` · ${T.inARow(r.streak)}` : ''}</span>`
     : `<span class="bad">${T.itWas(T.label(r.answer))}</span>`;
   $('next').textContent = idx + 1 === TOTAL ? T.results : T.next;
+  if (last.right) { $('hello').innerHTML = T.hello(r.name[lang === 'zh' ? 1 : 0]); $('hello').hidden = false; }
 }
 
 const CONFETTI = ['#b0675f', '#c98479', '#d8b8ad', '#5f8f8a', '#9fadae', '#e2b8ae', '#ffffff'];

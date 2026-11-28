@@ -15,7 +15,7 @@ BAD_SIDE = {('french', 'm'), ('black-south-african', 'w'), ('mexican', 'm')}
 REGION = {'europe': 'Europe', 'middle-east-central-asia': 'Middle East & Central Asia', 'east-asia': 'East Asia',
           'southeast-asia': 'Southeast Asia', 'africa': 'Africa', 'americas': 'Americas'}
 HISTORICAL = {'graeco-roman': 'europe', 'jurchen': 'east-asia', 'pre-colonial-andean': 'americas'}
-NAMES = {'graeco-roman': 'Graeco-Roman', 'pre-colonial-andean': 'Pre-Colonial Andean'}
+NAMES = {'graeco-roman': 'Graeco-Roman', 'pre-colonial-andean': 'Andean'}
 # Hard options: for each answer, lookalike groups to draw the three wrong options from.
 # Many are not in the picture set at all. Labels that would also be correct for the answer
 # (Nigerian for West African, Zulu for Black South African, Manchu or Uyghur for Chinese,

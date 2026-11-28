@@ -1,0 +1,35 @@
+// Names for the "Hi, I'm …" tag, per group and gender: [English, Chinese].
+// The first name in each list is the default; each game picks one of the three at random.
+// Edit freely. Historical groups use period names; Jurchen women's given names are rarely
+// recorded, so those use well-attested Jurchen clan names.
+window.NAMES = {
+  'british':             { m: [['Oliver', '奥利弗'], ['Harry', '哈里'], ['James', '詹姆斯']],          w: [['Charlotte', '夏洛特'], ['Emily', '艾米丽'], ['Amelia', '阿米莉亚']] },
+  'dutch':               { m: [['Daan', '达恩'], ['Sem', '塞姆'], ['Lucas', '卢卡斯']],               w: [['Sanne', '桑内'], ['Emma', '艾玛'], ['Fleur', '芙勒']] },
+  'finnish':             { m: [['Eero', '埃罗'], ['Mikko', '米科'], ['Juho', '尤霍']],                w: [['Aino', '艾诺'], ['Venla', '文拉'], ['Helmi', '赫尔米']] },
+  'french':              { m: [['Louis', '路易'], ['Hugo', '雨果'], ['Théo', '泰奥']],                w: [['Camille', '卡米耶'], ['Léa', '莉亚'], ['Chloé', '克洛伊']] },
+  'german':              { m: [['Lukas', '卢卡斯'], ['Felix', '费利克斯'], ['Jonas', '约纳斯']],      w: [['Hannah', '汉娜'], ['Lena', '莱娜'], ['Mia', '米娅']] },
+  'irish':               { m: [['Seán', '肖恩'], ['Conor', '康纳'], ['Oisín', '奥辛']],               w: [['Aoife', '伊法'], ['Saoirse', '瑟莎'], ['Niamh', '妮芙']] },
+  'russian':             { m: [['Dmitry', '德米特里'], ['Ivan', '伊万'], ['Alexei', '阿列克谢']],    w: [['Anastasia', '阿纳斯塔西娅'], ['Daria', '达莉亚'], ['Natasha', '娜塔莎']] },
+  'spanish':             { m: [['Javier', '哈维尔'], ['Pablo', '巴勃罗'], ['Álvaro', '阿尔瓦罗']],   w: [['Lucía', '露西娅'], ['Carmen', '卡门'], ['Sofía', '索菲亚']] },
+  'swedish':             { m: [['Erik', '埃里克'], ['Oskar', '奥斯卡'], ['Linus', '莱纳斯']],         w: [['Astrid', '阿斯特丽德'], ['Elsa', '艾尔莎'], ['Ebba', '埃芭']] },
+  'swiss':               { m: [['Luca', '卢卡'], ['Noah', '诺亚'], ['Jan', '扬']],                    w: [['Nina', '妮娜'], ['Lea', '莉亚'], ['Anna', '安娜']] },
+  'graeco-roman':        { m: [['Lucius', '卢修斯'], ['Gaius', '盖乌斯'], ['Nikias', '尼基阿斯']],   w: [['Livia', '莉薇娅'], ['Julia', '尤利娅'], ['Theodora', '狄奥多拉']] },
+  'afghan':              { m: [['Ahmad', '艾哈迈德'], ['Farid', '法里德'], ['Wahid', '瓦希德']],      w: [['Mariam', '玛丽亚姆'], ['Parwana', '帕尔瓦娜'], ['Zarghuna', '扎尔古娜']] },
+  'iranian':             { m: [['Arash', '阿拉什'], ['Reza', '礼萨'], ['Kian', '基安']],              w: [['Shirin', '希琳'], ['Parisa', '帕丽萨'], ['Nazanin', '娜扎宁']] },
+  'uzbek':               { m: [['Timur', '帖木儿'], ['Sardor', '萨尔多尔'], ['Bekzod', '别克佐德']], w: [['Dilnoza', '迪尔诺扎'], ['Malika', '玛丽卡'], ['Nigora', '尼戈拉']] },
+  'chinese':             { m: [['Li Wei', '李伟'], ['Zhang Hao', '张浩'], ['Chen Yu', '陈宇']],       w: [['Lin Yue', '林悦'], ['Wang Fang', '王芳'], ['Liu Xin', '刘欣']] },
+  'japanese':            { m: [['Kenta', '健太'], ['Takumi', '拓海'], ['Haruto', '阳翔']],            w: [['Yui', '结衣'], ['Sakura', '樱'], ['Aoi', '葵']] },
+  'korean':              { m: [['Min-jun', '敏俊'], ['Ji-ho', '智浩'], ['Do-yun', '道允']],          w: [['Seo-yeon', '瑞妍'], ['Min-ji', '敏智'], ['Ha-eun', '夏恩']] },
+  'mongolian':           { m: [['Bat-Erdene', '巴特额尔登'], ['Ganbaatar', '甘巴特尔'], ['Temuulen', '特木伦']], w: [['Oyuun', '奥云'], ['Saraa', '萨拉'], ['Anu', '阿努']] },
+  'jurchen':             { m: [['Aguda', '阿骨打'], ['Wuzhu', '兀术'], ['Nianhan', '粘罕']],          w: [['Pucha', '蒲察'], ['Tangkuo', '唐括'], ['Wulinda', '乌林答']] },
+  'filipino':            { m: [['Paolo', '保罗'], ['Juan', '胡安'], ['Miguel', '米格尔']],            w: [['Angel', '安吉尔'], ['Maria', '玛丽亚'], ['Kristine', '克里斯汀']] },
+  'thai':                { m: [['Somchai', '颂猜'], ['Anan', '阿南'], ['Krit', '吉特']],              w: [['Malee', '玛丽'], ['Siriporn', '诗丽蓬'], ['Ploy', '珀伊']] },
+  'black-south-african': { m: [['Thabo', '塔博'], ['Sipho', '西波'], ['Lwazi', '卢瓦齐']],            w: [['Nomsa', '诺姆萨'], ['Thandiwe', '坦迪薇'], ['Lerato', '莱拉托']] },
+  'ethiopian':           { m: [['Dawit', '达维特'], ['Abebe', '阿贝贝'], ['Yonas', '约纳斯']],        w: [['Hiwot', '希沃特'], ['Selam', '塞拉姆'], ['Meron', '梅隆']] },
+  'west-african':        { m: [['Kwame', '夸梅'], ['Chinedu', '奇内杜'], ['Moussa', '穆萨']],         w: [['Ama', '阿玛'], ['Ngozi', '恩戈齐'], ['Fatou', '法图']] },
+  'african-american':    { m: [['Marcus', '马库斯'], ['Jamal', '贾马尔'], ['Andre', '安德烈']],       w: [['Imani', '伊玛尼'], ['Aaliyah', '阿丽亚'], ['Jasmine', '贾斯敏']] },
+  'mexican':             { m: [['Diego', '迭戈'], ['Alejandro', '亚历杭德罗'], ['Luis', '路易斯']],  w: [['Ximena', '希梅娜'], ['Guadalupe', '瓜达卢佩'], ['Valeria', '瓦莱里娅']] },
+  'puerto-rican':        { m: [['José', '何塞'], ['Ángel', '安赫尔'], ['Carlos', '卡洛斯']],         w: [['Marisol', '玛丽索尔'], ['Yaritza', '亚丽莎'], ['Isabel', '伊莎贝尔']] },
+  'white-american':      { m: [['Tyler', '泰勒'], ['Jake', '杰克'], ['Ryan', '瑞安']],                w: [['Madison', '麦迪逊'], ['Ashley', '阿什莉'], ['Megan', '梅根']] },
+  'pre-colonial-andean': { m: [['Amaru', '阿马鲁'], ['Inti', '因蒂'], ['Kusi', '库西']],               w: [['Killa', '基拉'], ['Sisa', '茜萨'], ['Nina', '妮娜']] },
+};

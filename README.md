@@ -17,6 +17,8 @@ and the side, with four single-select options. A right answer is a bingo
 - A mock medical screening: 12 "patients", diagnoses from Severe Face Blindness
   to Walking Face ID (重度脸盲 … 行走的人脸识别), and Dr. Momo, a glossy soap-bubble
   doctor with a magnifying glass who cheers or droops with every answer.
+- A right answer pops a "Hi, I'm …" tag on the face with a name that fits the
+  group, picked from three per group and gender (`names.js`, first is the default).
 - English / Chinese toggle (`i18n.js`), remembered per browser; `?l=zh` forces it.
 - Results: rank, score, bingo rate, best streak, six-region radar chart and the
   faces you missed. The end screen offers sharing and a 1080x1350 PNG to save
