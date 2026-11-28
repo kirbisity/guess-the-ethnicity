@@ -17,6 +17,7 @@
     <div><h1 id="title"></h1><p class="tagline" id="tagline"></p></div>
     <div class="hud">
       <span id="hud" hidden><span id="tRound"></span> <b id="round">1</b>/12</span>
+      <button class="lang" id="sound" type="button" aria-label="Sound on or off"></button>
       <button class="lang" id="lang" type="button" aria-label="Switch language"></button>
     </div>
   </div>
@@ -78,7 +79,7 @@
     </g>
     <ellipse class="shadow" cx="60" cy="113" rx="26" ry="4" fill="rgba(60,85,95,.2)"/>
     <g class="body-g">
-      <g class="arm-l"><ellipse cx="25" cy="72" rx="8" ry="9.5" fill="url(#mArm)" stroke="#3f6f86" stroke-width="2.4"/></g>
+      <g class="arm-l"><ellipse cx="21" cy="57" rx="9.5" ry="12" fill="url(#mArm)" stroke="#3f6f86" stroke-width="2.4" transform="rotate(-38 21 57)"/><circle cx="17" cy="52" r="2.2" fill="#fff" opacity=".8"/></g>
       <path class="tuft" d="M60 14 C56 21 53 24 56 28 C58 31 62 31 64 28 C67 24 64 21 60 14 Z" fill="#c7e2ec" stroke="#3f6f86" stroke-width="2.2" stroke-linejoin="round"/>
       <circle cx="60" cy="66" r="38" fill="url(#mBody)" stroke="#3f6f86" stroke-width="2.6"/>
       <path d="M78 96 A38 38 0 0 0 97 70" fill="none" stroke="url(#mRim)" stroke-width="5" stroke-linecap="round"/>
@@ -109,7 +110,7 @@
         <path d="M100 56 L95 68" stroke="#c98479" stroke-width="4.5" stroke-linecap="round"/>
         <circle class="glass" cx="104" cy="45" r="10" fill="rgba(255,255,255,.4)" stroke="#c98479" stroke-width="3.6"/>
         <path d="M99 41 a6 6 0 0 1 5 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="95" cy="72" rx="8" ry="9.5" fill="url(#mArm)" stroke="#3f6f86" stroke-width="2.4"/>
+        <ellipse cx="96" cy="72" rx="9.5" ry="11" fill="url(#mArm)" stroke="#3f6f86" stroke-width="2.4" transform="rotate(20 96 72)"/>
       </g>
     </g>
   </svg>
@@ -203,6 +204,7 @@ function answer(label) {
   log.push({ r, guess: label, right });
   $('score').textContent = score;
   if (right) { $('stamp').classList.add('on'); burst(); }
+  play(right ? 'correct' : 'wrong');
   const lines = right ? T.momo.right : T.momo.wrong;
   say(right ? 'happy' : 'sad', lines[Math.floor(Math.random() * lines.length)], 2600);
   reveal();
@@ -231,6 +233,16 @@ function burst() {
   }
 }
 
+const SFX = { correct: new Audio('sounds/correct.mp3'), wrong: new Audio('sounds/wrong.mp3') };
+for (const a of Object.values(SFX)) a.preload = 'auto';
+let soundOn = true;
+try { soundOn = localStorage.getItem('gte-sound') !== 'off'; } catch (e) {}
+function play(name) {
+  if (!soundOn) return;
+  for (const a of Object.values(SFX)) { a.pause(); a.currentTime = 0; }
+  SFX[name].play().catch(() => {});
+}
+function setSoundLabel() { $('sound').textContent = '♪'; $('sound').setAttribute('aria-pressed', String(soundOn)); $('sound').classList.toggle('muted', !soundOn); }
 let sayTimer;
 function say(mood, text, ms) {
   const m = $('momo'), b = $('bubble');
@@ -282,6 +294,8 @@ async function save() {
 
 $('peek').innerHTML = shuffle(D.people).slice(0, 6).map(p => `<img src="faces/${p.id}-front.jpg" alt="">`).join('');
 $('start').onclick = start; $('next').onclick = next; $('share').onclick = share; $('save').onclick = save;
+$('sound').onclick = () => { soundOn = !soundOn; try { localStorage.setItem('gte-sound', soundOn ? 'on' : 'off'); } catch (e) {} setSoundLabel(); };
+setSoundLabel();
 $('lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; LANG.set(lang); applyLang(); };
 document.addEventListener('keydown', e => {
   if (view !== 'play') return;

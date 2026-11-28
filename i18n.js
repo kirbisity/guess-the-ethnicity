@@ -3,8 +3,8 @@ window.I18N = {
   en: {
     title: 'Global Face Blindness <em>Screening</em>', titlePlain: 'Global Face Blindness Screening', toggle: '中文',
     tagline: 'Do all humans look the same to you? Science will now decide.',
-    intro: 'Twelve patients. Each one shows you their front and their side. Pick their ethnicity from four suspiciously similar options. At the end you get an official diagnosis and a chart of where your face blindness lives.',
-    rounds: 'patients', perBingo: 'per bingo', perStreak: 'per streak step', play: 'Begin screening', disclaimer: "Every face here is AI-generated; none are real people. The images are a model's stylised take on each label, and a face can't tell you anyone's real ethnicity. Not an actual medical test.",
+    intro: '12 patients, front and side. Pick each one from 4 suspiciously similar options, then collect your official diagnosis.',
+    rounds: 'patients', perBingo: 'per bingo', perStreak: 'per streak step', play: 'Begin screening', disclaimer: "All faces are AI-generated, not real people. Looks can't tell anyone's real ethnicity. Not a medical test.",
     round: 'Patient', score: 'Score', who: "Who's this?", front: 'Front', side: 'Side',
     next: 'Next', results: 'See results', hello: n => `Hi, I'm <b>${n}</b>`, itWas: l => `It was ${l}`, inARow: n => `${n} in a row`,
     points: 'points', rate: 'bingo rate', streak: 'best streak', report: 'Screening report', diagnosis: 'Diagnosis',
@@ -27,8 +27,8 @@ window.I18N = {
   zh: {
     title: '国际<em>脸盲症</em><wbr>自测中心', titlePlain: '国际脸盲症自测中心', toggle: 'EN',
     tagline: '看谁都长一个样？用科学来鉴定一下。',
-    intro: '共 12 位受检者，每位都会给你看正脸和侧脸。从四个长得很像的选项里选出 TA 的族裔。检测结束后会出具正式诊断，以及一张"脸盲分布"雷达图。',
-    rounds: '位受检者', perBingo: '每次猜中', perStreak: '每连中一次', play: '开始检测', disclaimer: '所有面孔均由 AI 生成，并非真人。图片只是模型对每个标签的风格化想象，仅凭长相无法判断任何人真实的族裔。本测试不具有任何医学效力。',
+    intro: '12 位受检者，正脸加侧脸。从 4 个长得可疑地像的选项里选出 TA，领取你的正式诊断。',
+    rounds: '位受检者', perBingo: '每次猜中', perStreak: '每连中一次', play: '开始检测', disclaimer: '所有面孔均为 AI 生成，并非真人。长相无法判断真实族裔。本测试不具医学效力。',
     round: '受检者', score: '得分', who: 'TA 是哪里人？', front: '正脸', side: '侧脸',
     next: '下一题', results: '查看结果', hello: n => `你好，我是<b>${n}</b>`, itWas: l => `答案是 ${l}`, inARow: n => `连中 ${n} 次`,
     points: '分', rate: '猜中率', streak: '最长连中', report: '检测报告', diagnosis: '诊断结果',
