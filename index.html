@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#e3d3cb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guess the Ethnicity</title>
 <meta name="description" content="One face, front and side. Four options. 12 rounds. How well do you read faces?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <div class="top">
-    <h1>Guess the Ethnicity</h1>
+    <h1>Guess the <em>Ethnicity</em></h1>
     <div class="hud" id="hud" hidden><span>Round <b id="round">1</b>/<span id="total"></span></span><span>Score <b id="score">0</b></span></div>
   </div>
 
@@ -25,7 +26,7 @@
       <div><b>+100</b>per bingo</div>
       <div><b>+25</b>per streak step</div>
     </div>
-    <button class="btn" id="start" type="button">Start game</button>
+    <button class="btn wide" id="start" type="button">Let's play</button>
   </section>
 
   <section class="card" id="play" hidden>
@@ -34,7 +35,9 @@
       <figure><img id="front" alt="Front view"><figcaption>Front</figcaption></figure>
       <figure><img id="side" alt="Side view"><figcaption>Side</figcaption></figure>
       <div class="stamp" id="stamp"><span>BINGO!</span></div>
+      <div class="confetti" id="confetti"></div>
     </div>
+    <p class="q">Who's this?</p>
     <div class="opts" id="opts"></div>
     <div class="feedback"><span id="msg"></span><button class="btn" id="next" type="button" hidden>Next</button></div>
   </section>
@@ -50,7 +53,7 @@
     <svg class="radar" id="radar" viewBox="-185 -150 370 300" role="img" aria-label="Bingo rate by region"></svg>
     <div class="actions">
       <button class="btn" id="share" type="button">Share my result</button>
-      <a class="btn ghost" id="card" href="share.html">Open brag card</a>
+      <a class="btn ghost" id="card" href="share.html">Brag card</a>
       <button class="btn ghost" id="again" type="button">Play again</button>
     </div>
     <p class="toast" id="toast" role="status"></p>
@@ -131,10 +134,20 @@ function answer(label) {
     if (b.dataset.label === r.answer) b.classList.add('right'); else if (b.dataset.label === label) b.classList.add('wrong');
   }
   $('score').textContent = score;
-  if (right) { $('stamp').classList.add('on'); $('msg').innerHTML = `<span class="good">+${gained}${streak > 1 ? ` · ${streak} in a row` : ''}</span>`; }
+  if (right) { $('stamp').classList.add('on'); burst(); $('msg').innerHTML = `<span class="good">+${gained}${streak > 1 ? ` · ${streak} in a row` : ''}</span>`; }
   else $('msg').innerHTML = `<span class="bad">It was ${r.answer}</span>`;
   $('next').textContent = idx + 1 === TOTAL ? 'See results' : 'Next';
   $('next').hidden = false; $('next').focus({ preventScroll: true });
+}
+
+const CONFETTI = ['#b0675f', '#c98479', '#d8b8ad', '#5f8f8a', '#9fadae', '#e2b8ae', '#ffffff'];
+function burst() {
+  const c = $('confetti'); c.innerHTML = '';
+  for (let i = 0; i < 26; i++) {
+    const p = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 120;
+    p.style.cssText = `background:${CONFETTI[i % CONFETTI.length]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 40}px;--r:${Math.random() * 540 - 270}deg;animation-delay:${Math.random() * .08}s`;
+    c.appendChild(p);
+  }
 }
 
 function next() { idx++; idx < TOTAL ? show() : finish(); }
