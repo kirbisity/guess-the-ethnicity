@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#e3d3cb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Global Face Blindness Screening</title>
-<meta name="description" content="One face, front and side. Four lookalike options. 12 rounds. How well do you read faces?">
+<meta name="description" content="One face, front and side. Four lookalike options. 18 rounds. How well do you read faces?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
@@ -16,7 +16,7 @@
   <div class="top">
     <div><h1 id="title"></h1><p class="tagline" id="tagline"></p></div>
     <div class="hud">
-      <span id="hud" hidden><span id="tRound"></span> <b id="round">1</b>/12</span>
+      <span id="hud" hidden><span id="tRound"></span> <b id="round">1</b>/18</span>
       <button class="lang" id="sound" type="button" aria-label="Sound on or off"></button>
       <button class="lang" id="lang" type="button" aria-label="Switch language"></button>
     </div>
@@ -26,7 +26,7 @@
     <div class="peek" id="peek"></div>
     <p id="tIntro"></p>
     <div class="rules">
-      <div><b>12</b><span id="tRounds"></span></div>
+      <div><b>18</b><span id="tRounds"></span></div>
       <div><b>+100</b><span id="tPerBingo"></span></div>
       <div><b>+25</b><span id="tPerStreak"></span></div>
     </div>
@@ -119,11 +119,11 @@
 
 <script src="data.js"></script>
 <script src="i18n.js"></script>
-<script src="names.js?v=2"></script>
+<script src="names.js?v=3"></script>
 <script src="common.js"></script>
 <script>
 const D = window.GAME_DATA, ORDER = GTE.REGION_ORDER;
-const PER_REGION = 2, TOTAL = PER_REGION * ORDER.length;
+const PER_REGION = 3, TOTAL = PER_REGION * ORDER.length;
 const SETS = Object.fromEntries(D.sets.map(s => [s.id, s]));
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -134,7 +134,11 @@ function buildRounds() {
   const people = [];
   for (const r of ORDER) {
     const pool = shuffle(D.people.filter(p => SETS[p.set].region === r)), used = new Set();
-    for (const p of pool) { if (used.has(p.set)) continue; used.add(p.set); people.push(p); if (used.size === PER_REGION) break; }
+    // different groups first; a region with fewer groups than rounds (Southeast Asia) reuses a group with its other person
+    const picked = [];
+    for (const p of pool) { if (picked.length < PER_REGION && !used.has(p.set)) { used.add(p.set); picked.push(p); } }
+    for (const p of pool) { if (picked.length < PER_REGION && !picked.includes(p)) picked.push(p); }
+    people.push(...picked);
   }
   const shown = new Map();   // label -> times shown this game; least-shown lookalikes go first
   const answers = new Set(people.map(p => SETS[p.set].label));
