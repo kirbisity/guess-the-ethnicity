@@ -111,6 +111,11 @@ if __name__ == '__main__':
             if side:
                 cv2.imwrite(f'{out}/{pid}-side.jpg', fit(sides[2 * i + flagship[tag][0]]), [cv2.IMWRITE_JPEG_QUALITY, 84])
             people.append({'id': pid, 'set': name, 'sex': sex, 'side': side})
+    # Old filenames (name-m-front.jpg) kept as copies so pages cached before the rename still load.
+    for p in people:
+        if p['side']:
+            for view in ('front', 'side'):
+                cv2.imwrite(f"{out}/{p['set']}-{p['sex']}-{view}.jpg", cv2.imread(f"{out}/{p['id']}-{view}.jpg"), [cv2.IMWRITE_JPEG_QUALITY, 90])
     data = {'regions': REGION, 'sets': sets, 'people': people}
     open(os.path.join(ROOT, 'data.js'), 'w').write('window.GAME_DATA = ' + json.dumps(data) + ';\n')
     print(len(sets), 'sets,', len(people), 'people,', len({l for v in SIMILAR.values() for l in v}), 'option labels')

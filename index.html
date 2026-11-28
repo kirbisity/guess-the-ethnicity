@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#e3d3cb">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Global Face Blindness Screening</title>
 <meta name="description" content="One face, front and side. Four lookalike options. 18 rounds. How well do you read faces?">
@@ -189,6 +191,18 @@ function show() {
   if (n) for (const v of n.person.side ? ['front', 'side'] : ['front']) new Image().src = `faces/${n.person.id}-${v}.jpg`;
 }
 
+// If a photo fails to load, swap in another face from the same group rather than show a broken image.
+function onPhotoError() {
+  const r = rounds && rounds[idx]; if (!r || locked) return;
+  r.tried = (r.tried || 0) + 1; if (r.tried > 4) return;
+  const alt = D.people.filter(p => p.set === r.person.set && p.id !== r.person.id && !rounds.some(x => x.person.id === p.id));
+  if (!alt.length) return;
+  r.person = alt[Math.floor(Math.random() * alt.length)]; r.name = pickName(r.person.set, r.person.sex);
+  $('front').src = `faces/${r.person.id}-front.jpg`;
+  if (r.person.side) $('side').src = `faces/${r.person.id}-side.jpg`;
+  $('sideFig').hidden = !r.person.side; document.querySelector('.views').classList.toggle('single', !r.person.side);
+}
+
 function renderOptions() {
   const r = rounds[idx];
   $('opts').innerHTML = '';
@@ -298,6 +312,7 @@ async function save() {
 }
 
 $('peek').innerHTML = shuffle(D.people).slice(0, 6).map(p => `<img src="faces/${p.id}-front.jpg" alt="">`).join('');
+$('front').onerror = onPhotoError; $('side').onerror = onPhotoError;
 $('start').onclick = start; $('next').onclick = next; $('share').onclick = share; $('save').onclick = save;
 $('sound').onclick = () => { soundOn = !soundOn; try { localStorage.setItem('gte-sound', soundOn ? 'on' : 'off'); } catch (e) {} setSoundLabel(); };
 setSoundLabel();
