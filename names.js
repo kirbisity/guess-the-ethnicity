@@ -33,3 +33,53 @@ window.NAMES = {
   'white-american':      { m: [['Tyler', '泰勒'], ['Colton', '科尔顿'], ['Garrett', '加勒特']],            w: [['Madison', '麦迪逊'], ['Savannah', '萨凡娜'], ['Ashley', '阿什莉']] },
   'pre-colonial-andean': { m: [['Inti', '因蒂'], ['Waman', '瓦曼'], ['Kusi', '库西']],                     w: [['Killa', '基拉'], ['Sisa', '茜萨'], ['Suyana', '苏亚娜']] },
 };
+
+// Family names: [English, Chinese]. A list is shared by men and women; {m, w} where the
+// form changes with gender (Russian, Uzbek). Groups without family names (Graeco-Roman,
+// Mongolian) are left out and show the given name alone.
+window.SURNAMES = {
+  'british': [['Hughes', '休斯'], ['Fletcher', '弗莱彻'], ['Bennett', '贝内特']],
+  'dutch': [['Visser', '菲瑟'], ['Bakker', '巴克尔'], ['Mulder', '米尔德']],
+  'finnish': [['Laine', '莱内'], ['Heikkinen', '海基宁'], ['Koskinen', '科斯基宁']],
+  'french': [['Moreau', '莫罗'], ['Lefèvre', '勒费弗尔'], ['Girard', '吉拉尔']],
+  'german': [['Becker', '贝克尔'], ['Hoffmann', '霍夫曼'], ['Krüger', '克吕格']],
+  'irish': [['Byrne', '伯恩'], ['Walsh', '沃尔什'], ['Doyle', '多伊尔']],
+  'russian': { m: [['Sokolov', '索科洛夫'], ['Morozov', '莫罗佐夫'], ['Volkov', '沃尔科夫']], w: [['Sokolova', '索科洛娃'], ['Morozova', '莫罗佐娃'], ['Volkova', '沃尔科娃']] },
+  'spanish': [['Navarro', '纳瓦罗'], ['Romero', '罗梅罗'], ['Ortega', '奥尔特加']],
+  'swedish': [['Lindqvist', '林德奎斯特'], ['Berg', '贝里'], ['Holm', '霍尔姆']],
+  'swiss': [['Meier', '迈尔'], ['Keller', '凯勒'], ['Brunner', '布伦纳']],
+  'afghan': [['Rahimi', '拉希米'], ['Hakimi', '哈基米'], ['Sultani', '苏尔塔尼']],
+  'iranian': [['Karimi', '卡里米'], ['Moradi', '莫拉迪'], ['Jafari', '贾法里']],
+  'uzbek': { m: [['Rakhimov', '拉希莫夫'], ['Tursunov', '图尔苏诺夫'], ['Yusupov', '尤苏波夫']], w: [['Rakhimova', '拉希莫娃'], ['Tursunova', '图尔苏诺娃'], ['Yusupova', '尤苏波娃']] },
+  'chinese': [['Lin', '林'], ['He', '何'], ['Xu', '许']],
+  'japanese': [['Mori', '森'], ['Ono', '小野'], ['Fujii', '藤井']],
+  'korean': [['Yoon', '尹'], ['Han', '韩'], ['Lim', '林']],
+  'jurchen': [['Pucha', '蒲察'], ['Tudan', '徒单'], ['Wulinda', '乌林答']],
+  'filipino': [['Mendoza', '门多萨'], ['Bautista', '包蒂斯塔'], ['Castillo', '卡斯蒂略']],
+  'thai': [['Srisuk', '斯里苏'], ['Chaiyaporn', '猜亚蓬'], ['Wongsawat', '翁萨瓦']],
+  'black-south-african': [['Dlamini', '德拉米尼'], ['Mokoena', '莫科纳'], ['Nkosi', '恩科西']],
+  'ethiopian': [['Tadesse', '塔德塞'], ['Alemu', '阿莱穆'], ['Girma', '吉尔玛']],
+  'west-african': [['Mensah', '门萨'], ['Okafor', '奥卡福'], ['Diallo', '迪亚洛']],
+  'african-american': [['Robinson', '罗宾逊'], ['Coleman', '科尔曼'], ['Jenkins', '詹金斯']],
+  'mexican': [['Hernández', '埃尔南德斯'], ['Ramírez', '拉米雷斯'], ['Morales', '莫拉莱斯']],
+  'puerto-rican': [['Rivera', '里韦拉'], ['Colón', '科隆'], ['Torres', '托雷斯']],
+  'white-american': [['Miller', '米勒'], ['Parker', '帕克'], ['Sullivan', '沙利文']],
+  'pre-colonial-andean': [['Mamani', '马马尼'], ['Quispe', '基斯佩'], ['Condori', '孔多里']],
+};
+
+// Family name first for these, in both languages (Lin Haoran / 林浩然).
+const FAMILY_FIRST = new Set(['chinese', 'japanese', 'korean', 'jurchen']);
+// Full names longer than this show the given name alone.
+const MAX_LEN = { en: 16, zh: 8 };
+
+// Returns [English, Chinese] display names for one person.
+window.pickName = function (set, sex) {
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const first = pick(NAMES[set][sex]);
+  const L = SURNAMES[set], last = L && pick(Array.isArray(L) ? L : L[sex]);
+  if (!last) return first;
+  const east = FAMILY_FIRST.has(set);
+  const en = east ? `${last[0]} ${first[0]}` : `${first[0]} ${last[0]}`;
+  const zh = east ? last[1] + first[1] : `${first[1]}·${last[1]}`;
+  return [en.length <= MAX_LEN.en ? en : first[0], zh.length <= MAX_LEN.zh ? zh : first[1]];
+};

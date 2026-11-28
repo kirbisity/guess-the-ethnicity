@@ -27,7 +27,7 @@ window.I18N = {
   zh: {
     title: '国际<em>脸盲症</em><wbr>自测中心', titlePlain: '国际脸盲症自测中心', toggle: 'EN',
     tagline: '看谁都长一个样？用科学来鉴定一下。',
-    intro: '18 位受检者，正脸加侧脸。从 4 个长得可疑地像的选项里选出 TA，领取你的正式诊断。',
+    intro: '18 位受检者，正脸加侧脸。从 4 个长得很像的选项里选出 TA，领取你的正式诊断。',
     rounds: '位受检者', perBingo: '每次猜中', perStreak: '每连中一次', play: '开始检测', disclaimer: '所有面孔均为 AI 生成，并非真人。长相无法判断真实族裔。本测试不具医学效力。',
     round: '受检者', score: '得分', who: 'TA 是哪里人？', front: '正脸', side: '侧脸',
     next: '下一题', results: '查看结果', hello: n => `你好，我是<b>${n}</b>`, itWas: l => `答案是 ${l}`, inARow: n => `连中 ${n} 次`,

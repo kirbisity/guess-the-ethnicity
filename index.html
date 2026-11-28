@@ -118,8 +118,8 @@
 </div>
 
 <script src="data.js"></script>
-<script src="i18n.js"></script>
-<script src="names.js?v=3"></script>
+<script src="i18n.js?v=4"></script>
+<script src="names.js?v=4"></script>
 <script src="common.js"></script>
 <script>
 const D = window.GAME_DATA, ORDER = GTE.REGION_ORDER;
@@ -149,8 +149,7 @@ function buildRounds() {
       ((shown.get(a) || 0) + (answers.has(a) ? .5 : 0)) - ((shown.get(b) || 0) + (answers.has(b) ? .5 : 0))).slice(0, 3);
     const options = shuffle([set.label, ...wrong]);
     options.forEach(l => shown.set(l, (shown.get(l) || 0) + 1));
-    const pool = NAMES[p.set][p.id.endsWith('-m') ? 'm' : 'w'];
-    return { person: p, answer: set.label, region: set.region, options, name: pool[Math.floor(Math.random() * pool.length)] };
+    return { person: p, answer: set.label, region: set.region, options, name: pickName(p.set, p.id.endsWith('-m') ? 'm' : 'w') };
   });
 }
 
