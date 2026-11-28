@@ -79,6 +79,8 @@ const ZH_LABELS = {
   'Colombian': '哥伦比亚人', 'Dominican': '多米尼加人', 'Cuban': '古巴人', 'Venezuelan': '委内瑞拉人', 'Panamanian': '巴拿马人',
   'Canadian': '加拿大人', 'Australian': '澳大利亚人', 'Maya': '玛雅人', 'Mapuche': '马普切人', 'Navajo': '纳瓦霍人',
   'Aztec': '阿兹特克人', 'Guaraní': '瓜拉尼人',
+  'Brazilian': '巴西人', 'Celt': '凯尔特人', 'Egyptian': '埃及人', 'Georgian': '格鲁吉亚人', 'Lebanese': '黎巴嫩人',
+  'Nigerian': '尼日利亚人', 'Persian': '波斯人', 'Peruvian': '秘鲁人', 'Yemeni': '也门人',
 };
 
 window.LANG = {
