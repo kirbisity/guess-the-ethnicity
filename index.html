@@ -38,7 +38,7 @@
     <div class="bar"><i id="progress"></i></div>
     <div class="views">
       <figure><img id="front" alt=""><figcaption id="tFront"></figcaption></figure>
-      <figure><img id="side" alt=""><figcaption id="tSide"></figcaption></figure>
+      <figure id="sideFig"><img id="side" alt=""><figcaption id="tSide"></figcaption></figure>
       <div class="stamp" id="stamp"><span>BINGO!</span></div>
       <div class="confetti" id="confetti"></div>
       <div class="hello" id="hello" hidden></div>
@@ -117,7 +117,7 @@
   <div class="bubble off" id="bubble"></div>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=5"></script>
 <script src="i18n.js?v=4"></script>
 <script src="names.js?v=4"></script>
 <script src="common.js"></script>
@@ -149,7 +149,7 @@ function buildRounds() {
       ((shown.get(a) || 0) + (answers.has(a) ? .5 : 0)) - ((shown.get(b) || 0) + (answers.has(b) ? .5 : 0))).slice(0, 3);
     const options = shuffle([set.label, ...wrong]);
     options.forEach(l => shown.set(l, (shown.get(l) || 0) + 1));
-    return { person: p, answer: set.label, region: set.region, options, name: pickName(p.set, p.id.endsWith('-m') ? 'm' : 'w') };
+    return { person: p, answer: set.label, region: set.region, options, name: pickName(p.set, p.sex) };
   });
 }
 
@@ -180,11 +180,13 @@ function show() {
   const r = rounds[idx];
   $('round').textContent = idx + 1; $('score').textContent = score;
   $('progress').style.width = (idx / TOTAL * 100) + '%';
-  $('front').src = `faces/${r.person.id}-front.jpg`; $('side').src = `faces/${r.person.id}-side.jpg`;
+  $('front').src = `faces/${r.person.id}-front.jpg`;
+  if (r.person.side) $('side').src = `faces/${r.person.id}-side.jpg`;
+  $('sideFig').hidden = !r.person.side; document.querySelector('.views').classList.toggle('single', !r.person.side);
   $('stamp').classList.remove('on'); $('confetti').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true; $('hello').hidden = true; say('idle', '', 0);
   renderOptions();
   const n = rounds[idx + 1];
-  if (n) for (const v of ['front', 'side']) new Image().src = `faces/${n.person.id}-${v}.jpg`;
+  if (n) for (const v of n.person.side ? ['front', 'side'] : ['front']) new Image().src = `faces/${n.person.id}-${v}.jpg`;
 }
 
 function renderOptions() {

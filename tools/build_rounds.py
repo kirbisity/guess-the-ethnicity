@@ -61,7 +61,10 @@ def fit(img):
 def front(tile):
     k = int(min(tile.shape[:2]) * 0.03); tile = tile[k:-k, k:-k]; h, w = tile.shape[:2]
     found = CASCADE.detectMultiScale(cv2.cvtColor(tile, cv2.COLOR_BGR2GRAY), 1.08, 6, minSize=(w // 5, w // 5))
-    fx, fy, fw, fh = max(found, key=lambda f: f[2] * f[3])
+    if len(found):
+        fx, fy, fw, fh = max(found, key=lambda f: f[2] * f[3])
+    else:  # no face found: assume a centred face, as the grids are composed that way
+        fw = fh = w * 0.45; fx, fy = (w - fw) / 2, h * 0.22
     cw = min(fw * 1.6, w); ch = cw * OUT_H / OUT_W
     if ch > h: ch = h; cw = ch * OUT_W / OUT_H
     cx, cy = fx + fw / 2, fy + fh * 0.52
@@ -98,13 +101,16 @@ if __name__ == '__main__':
         sets.append({'id': name, 'label': NAMES.get(name, name.replace('-', ' ').title()),
                      'region': HISTORICAL.get(name, group), 'similar': SIMILAR[name]})
         tiles = dict(crops(key, cv2.imread(f'{SRC}/{key}.jpg')))
-        for j, sex in enumerate('mw'):
-            if (name, sex) in BAD_SIDE: continue
-            tag = next(t for t in tags if t[0] == sex)
-            pid = f'{name}-{sex}'
-            cv2.imwrite(f'{out}/{pid}-front.jpg', front(tiles[tag]), [cv2.IMWRITE_JPEG_QUALITY, 84])
-            cv2.imwrite(f'{out}/{pid}-side.jpg', fit(sides[2 * i + j]), [cv2.IMWRITE_JPEG_QUALITY, 84])
-            people.append({'id': pid, 'set': name})
+        flagship = {tag: (j, sex) for j, sex in enumerate('mw') for tag in tags if tag[0] == sex}
+        # every face in the grid gets a front view; the picked (flagship) faces also get the side view
+        for tag, tile in tiles.items():
+            sex = tag[0]
+            pid = f'{name}-{tag}'
+            cv2.imwrite(f'{out}/{pid}-front.jpg', front(tile), [cv2.IMWRITE_JPEG_QUALITY, 84])
+            side = tag in flagship and (name, sex) not in BAD_SIDE
+            if side:
+                cv2.imwrite(f'{out}/{pid}-side.jpg', fit(sides[2 * i + flagship[tag][0]]), [cv2.IMWRITE_JPEG_QUALITY, 84])
+            people.append({'id': pid, 'set': name, 'sex': sex, 'side': side})
     data = {'regions': REGION, 'sets': sets, 'people': people}
     open(os.path.join(ROOT, 'data.js'), 'w').write('window.GAME_DATA = ' + json.dumps(data) + ';\n')
     print(len(sets), 'sets,', len(people), 'people,', len({l for v in SIMILAR.values() for l in v}), 'option labels')
