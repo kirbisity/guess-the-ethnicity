@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#e3d3cb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guess the Ethnicity</title>
-<meta name="description" content="One face, front and side. Four options. 12 rounds. How well do you read faces?">
+<meta name="description" content="One face, front and side. Four lookalike options. 12 rounds. How well do you read faces?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
@@ -14,55 +14,59 @@
 <body>
 <main>
   <div class="top">
-    <h1>Guess the <em>Ethnicity</em></h1>
-    <div class="hud" id="hud" hidden><span>Round <b id="round">1</b>/<span id="total"></span></span><span>Score <b id="score">0</b></span></div>
+    <h1 id="title"></h1>
+    <div class="hud">
+      <span id="hud" hidden><span id="tRound"></span> <b id="round">1</b>/12</span>
+      <button class="lang" id="lang" type="button" aria-label="Switch language"></button>
+    </div>
   </div>
 
   <section class="card intro" id="intro">
     <div class="peek" id="peek"></div>
-    <p>Each round shows one person from the front and the side. Pick their ethnicity from four options; some options are decoys that never come up. A right answer is a bingo. At the end you get a score, a rank and a chart of what you read best.</p>
+    <p id="tIntro"></p>
     <div class="rules">
-      <div><b>12</b>rounds</div>
-      <div><b>+100</b>per bingo</div>
-      <div><b>+25</b>per streak step</div>
+      <div><b>12</b><span id="tRounds"></span></div>
+      <div><b>+100</b><span id="tPerBingo"></span></div>
+      <div><b>+25</b><span id="tPerStreak"></span></div>
     </div>
-    <button class="btn wide" id="start" type="button">Let's play</button>
+    <button class="btn wide" id="start" type="button"></button>
   </section>
 
   <section class="card" id="play" hidden>
     <div class="bar"><i id="progress"></i></div>
     <div class="views">
-      <figure><img id="front" alt="Front view"><figcaption>Front</figcaption></figure>
-      <figure><img id="side" alt="Side view"><figcaption>Side</figcaption></figure>
+      <figure><img id="front" alt=""><figcaption id="tFront"></figcaption></figure>
+      <figure><img id="side" alt=""><figcaption id="tSide"></figcaption></figure>
       <div class="stamp" id="stamp"><span>BINGO!</span></div>
       <div class="confetti" id="confetti"></div>
     </div>
-    <p class="q">Who's this?</p>
+    <div class="qrow"><p class="q" id="tWho"></p><span class="pill"><span id="tScore"></span> <b id="score">0</b></span></div>
     <div class="opts" id="opts"></div>
-    <div class="feedback"><span id="msg"></span><button class="btn" id="next" type="button" hidden>Next</button></div>
+    <div class="feedback"><span id="msg"></span><button class="btn" id="next" type="button" hidden></button></div>
   </section>
 
   <section class="card result" id="result" hidden>
     <p class="rank" id="rank"></p>
     <div class="big">
-      <div id="rScore">0<small>points</small></div>
-      <div id="rAcc">0%<small>bingo rate</small></div>
-      <div id="rStreak">0<small>best streak</small></div>
+      <div><span id="rScore">0</span><small id="tPoints"></small></div>
+      <div><span id="rAcc">0%</span><small id="tRate"></small></div>
+      <div><span id="rStreak">0</span><small id="tStreak"></small></div>
     </div>
     <p class="verdict" id="verdict"></p>
     <svg class="radar" id="radar" viewBox="-185 -150 370 300" role="img" aria-label="Bingo rate by region"></svg>
     <div class="actions">
-      <button class="btn" id="share" type="button">Share my result</button>
-      <a class="btn ghost" id="card" href="share.html">Brag card</a>
-      <button class="btn ghost" id="again" type="button">Play again</button>
+      <button class="btn" id="share" type="button"></button>
+      <button class="btn ghost" id="save" type="button"></button>
+      <a class="btn ghost" id="card" href="share.html"></a>
     </div>
     <p class="toast" id="toast" role="status"></p>
-    <div id="missWrap"><h2>The ones you missed</h2><div class="misses" id="misses"></div></div>
+    <div id="missWrap"><h2 id="tMissed"></h2><div class="misses" id="misses"></div></div>
   </section>
 </main>
-<footer>Every face here is AI-generated; none are real people. The images are a model's stylised take on each label, and a face can't tell you anyone's real ethnicity.</footer>
+<footer id="tFooter"></footer>
 
 <script src="data.js"></script>
+<script src="i18n.js"></script>
 <script src="common.js"></script>
 <script>
 const D = window.GAME_DATA, ORDER = GTE.REGION_ORDER;
@@ -70,12 +74,8 @@ const PER_REGION = 2, TOTAL = PER_REGION * ORDER.length;
 const SETS = Object.fromEntries(D.sets.map(s => [s.id, s]));
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-let rounds, idx, score, streak, best, log, locked;
-
-// Every label that can appear as an option, with its region. Real sets not used as answers
-// this game still show up as options, alongside decoys that are never answers.
-const LABELS = [...D.sets.map(s => ({ label: s.label, region: s.region })),
-  ...Object.entries(D.decoys).flatMap(([region, ls]) => ls.map(label => ({ label, region })))];
+let lang = LANG.get(), T = I18N[lang];
+let rounds, idx, score, streak, best, log, locked, result, view = 'intro';
 
 function buildRounds() {
   const people = [];
@@ -83,24 +83,37 @@ function buildRounds() {
     const pool = shuffle(D.people.filter(p => SETS[p.set].region === r)), used = new Set();
     for (const p of pool) { if (used.has(p.set)) continue; used.add(p.set); people.push(p); if (used.size === PER_REGION) break; }
   }
-  const shown = new Map();             // label -> times shown as an option this game
-  const pickFrom = (cands, k) => shuffle(cands)
-    .sort((a, b) => (shown.get(a.label) || 0) - (shown.get(b.label) || 0)).slice(0, k);
+  const shown = new Map();   // label -> times shown this game; least-shown lookalikes go first
+  const answers = new Set(people.map(p => SETS[p.set].label));
   return shuffle(people).map(p => {
-    const set = SETS[p.set], banned = new Set([set.label, ...set.avoid]);
-    const ok = l => !banned.has(l.label);
-    const near = pickFrom(LABELS.filter(l => l.region === set.region && ok(l)), 2);
-    const far = pickFrom(LABELS.filter(l => l.region !== set.region && ok(l)), 3 - near.length);
-    const options = shuffle([set.label, ...near.map(l => l.label), ...far.map(l => l.label)]);
+    const set = SETS[p.set];
+    // a lookalike that is another round's answer would hint at that round, so it waits until last
+    const wrong = shuffle(set.similar).sort((a, b) =>
+      ((shown.get(a) || 0) + (answers.has(a) ? .5 : 0)) - ((shown.get(b) || 0) + (answers.has(b) ? .5 : 0))).slice(0, 3);
+    const options = shuffle([set.label, ...wrong]);
     options.forEach(l => shown.set(l, (shown.get(l) || 0) + 1));
     return { person: p, answer: set.label, region: set.region, options };
   });
 }
 
+function applyLang() {
+  T = I18N[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = T.titlePlain;
+  $('title').innerHTML = T.title; $('lang').textContent = T.toggle;
+  const txt = { tIntro: T.intro, tRounds: T.rounds, tPerBingo: T.perBingo, tPerStreak: T.perStreak, start: T.play, tRound: T.round,
+    tScore: T.score, tWho: T.who, tFront: T.front, tSide: T.side, tPoints: T.points, tRate: T.rate, tStreak: T.streak,
+    share: T.share, save: T.save, card: T.card, tMissed: T.missed, tFooter: T.footer };
+  for (const [id, v] of Object.entries(txt)) $(id).textContent = v;
+  $('front').alt = T.front; $('side').alt = T.side;
+  if (view === 'play') { renderOptions(); if (locked) reveal(); }
+  if (view === 'result') renderResult();
+}
+
 function start() {
-  rounds = buildRounds(); idx = 0; score = 0; streak = 0; best = 0; log = [];
+  rounds = buildRounds(); idx = 0; score = 0; streak = 0; best = 0; log = []; view = 'play';
   $('intro').hidden = true; $('result').hidden = true; $('play').hidden = false; $('hud').hidden = false;
-  $('total').textContent = TOTAL; show(); window.scrollTo(0, 0);
+  show(); window.scrollTo(0, 0);
 }
 
 function show() {
@@ -109,35 +122,45 @@ function show() {
   $('round').textContent = idx + 1; $('score').textContent = score;
   $('progress').style.width = (idx / TOTAL * 100) + '%';
   $('front').src = `faces/${r.person.id}-front.jpg`; $('side').src = `faces/${r.person.id}-side.jpg`;
-  $('stamp').classList.remove('on'); $('msg').textContent = ''; $('next').hidden = true;
+  $('stamp').classList.remove('on'); $('confetti').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true;
+  renderOptions();
+  const n = rounds[idx + 1];
+  if (n) for (const v of ['front', 'side']) new Image().src = `faces/${n.person.id}-${v}.jpg`;
+}
+
+function renderOptions() {
+  const r = rounds[idx];
   $('opts').innerHTML = '';
   r.options.forEach((label, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'opt'; b.dataset.label = label;
-    b.innerHTML = `<kbd>${i + 1}</kbd>${label}`;
+    b.innerHTML = `<kbd>${i + 1}</kbd>${T.label(label)}`;
     b.onclick = () => answer(label);
     $('opts').appendChild(b);
   });
-  const n = rounds[idx + 1];
-  if (n) for (const v of ['front', 'side']) new Image().src = `faces/${n.person.id}-${v}.jpg`;
 }
 
 function answer(label) {
   if (locked) return; locked = true;
   const r = rounds[idx], right = label === r.answer;
-  let gained = 0;
-  if (right) { streak++; best = Math.max(best, streak); gained = 100 + Math.min(streak - 1, 4) * 25; score += gained; }
+  if (right) { streak++; best = Math.max(best, streak); r.gained = 100 + Math.min(streak - 1, 4) * 25; score += r.gained; r.streak = streak; }
   else streak = 0;
   log.push({ r, guess: label, right });
+  $('score').textContent = score;
+  if (right) { $('stamp').classList.add('on'); burst(); }
+  reveal();
+  $('next').hidden = false; $('next').focus({ preventScroll: true });
+}
+
+function reveal() {
+  const last = log[log.length - 1], r = last.r;
   for (const b of $('opts').children) {
     b.disabled = true;
-    if (b.dataset.label === r.answer) b.classList.add('right'); else if (b.dataset.label === label) b.classList.add('wrong');
+    if (b.dataset.label === r.answer) b.classList.add('right'); else if (b.dataset.label === last.guess) b.classList.add('wrong');
   }
-  $('score').textContent = score;
-  if (right) { $('stamp').classList.add('on'); burst(); $('msg').innerHTML = `<span class="good">+${gained}${streak > 1 ? ` · ${streak} in a row` : ''}</span>`; }
-  else $('msg').innerHTML = `<span class="bad">It was ${r.answer}</span>`;
-  $('next').textContent = idx + 1 === TOTAL ? 'See results' : 'Next';
-  $('next').hidden = false; $('next').focus({ preventScroll: true });
+  $('msg').innerHTML = last.right ? `<span class="good">+${r.gained}${r.streak > 1 ? ` · ${T.inARow(r.streak)}` : ''}</span>`
+    : `<span class="bad">${T.itWas(T.label(r.answer))}</span>`;
+  $('next').textContent = idx + 1 === TOTAL ? T.results : T.next;
 }
 
 const CONFETTI = ['#b0675f', '#c98479', '#d8b8ad', '#5f8f8a', '#9fadae', '#e2b8ae', '#ffffff'];
@@ -152,40 +175,51 @@ function burst() {
 
 function next() { idx++; idx < TOTAL ? show() : finish(); }
 
-let result;
 function finish() {
+  view = 'result';
   $('play').hidden = true; $('hud').hidden = true; $('result').hidden = false; window.scrollTo(0, 0);
-  const hits = log.filter(l => l.right).length, acc = Math.round(hits / TOTAL * 100);
+  const hits = log.filter(l => l.right).length;
   const byRegion = ORDER.map(r => { const l = log.filter(x => x.r.region === r); return l.length ? l.filter(x => x.right).length / l.length : 0; });
   result = { score, hits, total: TOTAL, best, byRegion };
-  $('rank').textContent = GTE.tier(acc);
-  $('rScore').firstChild.textContent = score; $('rAcc').firstChild.textContent = acc + '%'; $('rStreak').firstChild.textContent = best;
+  renderResult();
+}
+
+function renderResult() {
+  const { hits, byRegion } = result, acc = Math.round(hits / TOTAL * 100);
+  $('rank').textContent = T.ranks[GTE.tierKey(acc)];
+  $('rScore').textContent = result.score; $('rAcc').textContent = acc + '%'; $('rStreak').textContent = result.best;
   const ranked = ORDER.map((r, i) => [r, byRegion[i]]).sort((a, b) => b[1] - a[1]);
-  $('verdict').textContent = ranked[0][1] === ranked[5][1] ? `${hits} of ${TOTAL} bingos, evenly spread.`
-    : `${hits} of ${TOTAL} bingos. Best at ${D.regions[ranked[0][0]]}, weakest at ${D.regions[ranked[5][0]]}.`;
-  GTE.drawRadar($('radar'), byRegion);
-  $('card').href = 'share.html?' + GTE.encode(result);
+  $('verdict').textContent = ranked[0][1] === ranked[5][1] ? T.verdictEven(hits, TOTAL) : T.verdict(hits, TOTAL, T.regions[ranked[0][0]], T.regions[ranked[5][0]]);
+  GTE.drawRadar($('radar'), byRegion, ORDER.map(r => T.regionsShort[r]));
+  $('card').href = 'share.html?' + GTE.encode(result, lang);
   const miss = log.filter(l => !l.right);
   $('missWrap').hidden = !miss.length;
-  $('misses').innerHTML = miss.map(m => `<figure><img src="faces/${m.r.person.id}-front.jpg" alt=""><figcaption>You said <s>${m.guess}</s><br>It was <b>${m.r.answer}</b></figcaption></figure>`).join('');
+  $('misses').innerHTML = miss.map(m => `<figure><img src="faces/${m.r.person.id}-front.jpg" alt=""><figcaption>${T.youSaid(T.label(m.guess))}<br>${T.itWasB(T.label(m.r.answer))}</figcaption></figure>`).join('');
 }
 
 async function share() {
-  const url = new URL('share.html?' + GTE.encode(result), location.href).href;
-  const text = `I scored ${result.score} on Guess the Ethnicity: ${result.hits}/${result.total} bingos, rank "${GTE.tier(Math.round(result.hits / result.total * 100))}". Can you beat it?`;
-  try { if (navigator.share) { await navigator.share({ title: 'Guess the Ethnicity', text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(`${text} ${url}`); $('toast').textContent = 'Link copied. Paste it anywhere.'; }
+  const url = new URL('share.html?' + GTE.encode(result, lang), location.href).href;
+  const text = T.shareText(result.score, result.hits, result.total, T.ranks[GTE.tierKey(Math.round(result.hits / result.total * 100))]);
+  try { if (navigator.share) { await navigator.share({ title: T.titlePlain, text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); $('toast').textContent = T.copied; }
   catch (e) { $('toast').textContent = url; }
 }
 
+async function save() {
+  const how = await GTE.saveCard(result, T);
+  if (how === 'downloaded') $('toast').textContent = T.saved;
+}
+
 $('peek').innerHTML = shuffle(D.people).slice(0, 6).map(p => `<img src="faces/${p.id}-front.jpg" alt="">`).join('');
-$('start').onclick = start; $('again').onclick = start; $('next').onclick = next; $('share').onclick = share;
+$('start').onclick = start; $('next').onclick = next; $('share').onclick = share; $('save').onclick = save;
+$('lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; LANG.set(lang); applyLang(); };
 document.addEventListener('keydown', e => {
-  if ($('play').hidden) return;
+  if (view !== 'play') return;
   const n = parseInt(e.key, 10);
   if (!locked && n >= 1 && n <= 4) { const b = $('opts').children[n - 1]; if (b) answer(b.dataset.label); }
   else if (locked && (e.key === 'Enter' || e.key === ' ') && document.activeElement !== $('next')) { e.preventDefault(); next(); }
 });
+applyLang();
 </script>
 </body>
 </html>

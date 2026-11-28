@@ -16,17 +16,41 @@ REGION = {'europe': 'Europe', 'middle-east-central-asia': 'Middle East & Central
           'southeast-asia': 'Southeast Asia', 'africa': 'Africa', 'americas': 'Americas'}
 HISTORICAL = {'graeco-roman': 'europe', 'jurchen': 'east-asia', 'pre-colonial-andean': 'americas'}
 NAMES = {'graeco-roman': 'Graeco-Roman', 'pre-colonial-andean': 'Pre-Colonial Andean'}
-# Decoy labels never shown as answers. Labels that overlap an answer (Nigerian vs West African,
-# Scottish vs British, Manchu vs Jurchen, Quechua vs Andean, Zulu vs Black South African) are left out.
-DECOYS = {
-    'europe': ['Italian', 'Polish', 'Greek', 'Portuguese', 'Ukrainian', 'Norwegian', 'Danish', 'Hungarian', 'Czech', 'Romanian', 'Serbian'],
-    'middle-east-central-asia': ['Turkish', 'Lebanese', 'Armenian', 'Georgian', 'Kazakh', 'Tajik', 'Kurdish', 'Pakistani', 'Egyptian', 'Moroccan', 'Azerbaijani'],
-    'east-asia': ['Tibetan', 'Taiwanese', 'Buryat', 'Okinawan', 'Nepali'],
-    'southeast-asia': ['Vietnamese', 'Indonesian', 'Malay', 'Burmese', 'Cambodian', 'Lao', 'Indian', 'Sri Lankan', 'Bangladeshi'],
-    'africa': ['Kenyan', 'Somali', 'Sudanese', 'Eritrean', 'Congolese', 'Ugandan', 'Tanzanian'],
-    'americas': ['Brazilian', 'Colombian', 'Cuban', 'Dominican', 'Haitian', 'Jamaican', 'Guatemalan', 'Chilean'],
+# Hard options: for each answer, lookalike groups to draw the three wrong options from.
+# Many are not in the picture set at all. Labels that would also be correct for the answer
+# (Nigerian for West African, Zulu for Black South African, Manchu or Uyghur for Chinese,
+# Aymara for Andean) are left out.
+SIMILAR = {
+    'british': ['Irish', 'Dutch', 'Danish', 'German', 'Norwegian'],
+    'dutch': ['German', 'Danish', 'Belgian', 'Swedish', 'British', 'Norwegian'],
+    'finnish': ['Swedish', 'Estonian', 'Norwegian', 'Russian', 'Latvian'],
+    'french': ['Belgian', 'Italian', 'Swiss', 'Spanish', 'Portuguese'],
+    'german': ['Austrian', 'Dutch', 'Swiss', 'Danish', 'Czech', 'Polish'],
+    'irish': ['Scottish', 'Welsh', 'British', 'Icelandic', 'Breton'],
+    'russian': ['Ukrainian', 'Belarusian', 'Polish', 'Lithuanian', 'Latvian'],
+    'spanish': ['Portuguese', 'Italian', 'Greek', 'Maltese', 'Argentinian'],
+    'swedish': ['Norwegian', 'Danish', 'Finnish', 'Icelandic', 'Estonian'],
+    'swiss': ['Austrian', 'German', 'French', 'Slovenian', 'Dutch'],
+    'graeco-roman': ['Phoenician', 'Etruscan', 'Thracian', 'Carthaginian', 'Minoan'],
+    'afghan': ['Pakistani', 'Iranian', 'Tajik', 'Punjabi', 'Kashmiri', 'Indian'],
+    'iranian': ['Kurdish', 'Azerbaijani', 'Armenian', 'Iraqi', 'Afghan', 'Turkish'],
+    'uzbek': ['Kazakh', 'Kyrgyz', 'Turkmen', 'Uyghur', 'Tajik'],
+    'chinese': ['Korean', 'Japanese', 'Vietnamese', 'Mongolian', 'Buryat'],
+    'japanese': ['Korean', 'Chinese', 'Mongolian', 'Buryat', 'Manchu'],
+    'korean': ['Japanese', 'Chinese', 'Manchu', 'Mongolian', 'Buryat'],
+    'mongolian': ['Kazakh', 'Tibetan', 'Yakut', 'Tuvan', 'Kyrgyz', 'Buryat'],
+    'jurchen': ['Khitan', 'Xianbei', 'Tangut', 'Göktürk', 'Rouran'],
+    'filipino': ['Indonesian', 'Malay', 'Javanese', 'Thai', 'Bruneian', 'Vietnamese'],
+    'thai': ['Lao', 'Khmer', 'Burmese', 'Vietnamese', 'Malay', 'Filipino'],
+    'black-south-african': ['Zimbabwean', 'Mozambican', 'Motswana', 'Zambian', 'Malawian'],
+    'ethiopian': ['Eritrean', 'Somali', 'Sudanese', 'Djiboutian', 'Kenyan'],
+    'west-african': ['Cameroonian', 'Congolese', 'Gabonese', 'Angolan', 'Ugandan'],
+    'african-american': ['Jamaican', 'Haitian', 'Afro-Brazilian', 'Barbadian', 'Black British', 'Trinidadian'],
+    'mexican': ['Guatemalan', 'Salvadoran', 'Honduran', 'Ecuadorian', 'Colombian'],
+    'puerto-rican': ['Dominican', 'Cuban', 'Venezuelan', 'Panamanian', 'Colombian'],
+    'white-american': ['Canadian', 'Australian', 'German', 'Dutch', 'British'],
+    'pre-colonial-andean': ['Maya', 'Mapuche', 'Navajo', 'Aztec', 'Guaraní'],
 }
-AVOID = {'graeco-roman': ['Greek', 'Italian'], 'pre-colonial-andean': ['Peruvian', 'Chilean'], 'jurchen': ['Buryat']}
 
 def fit(img):
     h, w = img.shape[:2]; s = max(OUT_W / w, OUT_H / h)
@@ -72,7 +96,7 @@ if __name__ == '__main__':
     for i, (key, tags) in enumerate(picks):
         group, name = key.split('/'); tags = tags.split()
         sets.append({'id': name, 'label': NAMES.get(name, name.replace('-', ' ').title()),
-                     'region': HISTORICAL.get(name, group), 'avoid': AVOID.get(name, [])})
+                     'region': HISTORICAL.get(name, group), 'similar': SIMILAR[name]})
         tiles = dict(crops(key, cv2.imread(f'{SRC}/{key}.jpg')))
         for j, sex in enumerate('mw'):
             if (name, sex) in BAD_SIDE: continue
@@ -81,6 +105,6 @@ if __name__ == '__main__':
             cv2.imwrite(f'{out}/{pid}-front.jpg', front(tiles[tag]), [cv2.IMWRITE_JPEG_QUALITY, 84])
             cv2.imwrite(f'{out}/{pid}-side.jpg', fit(sides[2 * i + j]), [cv2.IMWRITE_JPEG_QUALITY, 84])
             people.append({'id': pid, 'set': name})
-    data = {'regions': REGION, 'sets': sets, 'decoys': DECOYS, 'people': people}
+    data = {'regions': REGION, 'sets': sets, 'people': people}
     open(os.path.join(ROOT, 'data.js'), 'w').write('window.GAME_DATA = ' + json.dumps(data) + ';\n')
-    print(len(sets), 'sets,', len(people), 'people,', sum(map(len, DECOYS.values())), 'decoys')
+    print(len(sets), 'sets,', len(people), 'people,', len({l for v in SIMILAR.values() for l in v}), 'option labels')

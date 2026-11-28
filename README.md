@@ -6,15 +6,18 @@ and the side, with four single-select options. A right answer is a bingo
 
 - 12 rounds per game: 2 per region, each from a different group, picked at
   random from 55 people, so no game lists every group.
-- Options: the answer, two from the same region and one from elsewhere. About
-  half of all options are decoys (`decoys` in `data.js`) that are never an
-  answer, and options already shown this game are avoided, so you can't win
-  by elimination. Decoys that overlap an answer (Nigerian vs West African,
-  Scottish vs British, Manchu vs Jurchen) are left out.
-- Results: score, rank, bingo rate, best streak, a six-region radar chart and
-  the faces you missed.
+- Options: the answer plus three lookalikes picked from a hand-built list for
+  that group (`SIMILAR` in `tools/build_rounds.py`), e.g. Korean vs Japanese /
+  Manchu / Buryat, Thai vs Lao / Khmer / Burmese, Afghan vs Pakistani / Tajik /
+  Indian. Most lookalikes are not in the picture set. Labels already shown this
+  game are avoided. Labels that would also be correct (Nigerian for West
+  African, Manchu for Chinese) are left out.
+- English / Chinese toggle (`i18n.js`), remembered per browser; `?l=zh` forces it.
+- Results: rank, score, bingo rate, best streak, six-region radar chart and the
+  faces you missed. The end screen offers sharing and a 1080x1350 PNG to save
+  or post; it doesn't push a replay.
 - `share.html?s=…` is a one-screen brag card (no scrolling) built from the
-  result in the URL, for posting on social media.
+  result in the URL.
 
 All faces are AI-generated portraits, not real people.
 

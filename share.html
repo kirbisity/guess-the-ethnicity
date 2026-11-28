@@ -4,60 +4,72 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#e3d3cb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Guess the Ethnicity score</title>
-<meta name="description" content="Think you read faces better? 12 rounds, front and side view, four options.">
-<meta property="og:title" content="Guess the Ethnicity: can you beat my score?">
-<meta property="og:description" content="One face, front and side. Four options. 12 rounds.">
+<title>Guess the Ethnicity</title>
+<meta name="description" content="One face, front and side. Four lookalike options. 12 rounds.">
+<meta property="og:title" content="Guess the Ethnicity">
+<meta property="og:description" content="One face, front and side. Four lookalike options. 12 rounds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
-/* One screen, never scrolls: header, rank, numbers, radar takes the leftover height, call to action. */
+/* One screen, never scrolls: rank, score, a panel whose radar takes the leftover height, then save / try. */
 html, body { height: 100%; overflow: hidden; }
-body { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
-.brag { height: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; text-align: center; }
-.brag .kicker { font: 600 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brag { height: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; text-align: center; position: relative; }
+.brag .lang { position: absolute; right: 0; top: 0; }
+.brag .kicker { font: 800 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
 .brag .rank { font-size: clamp(30px, 7vh, 48px); }
-.brag .score { font: 700 clamp(60px, 15vh, 112px)/.9 var(--display); font-variant-numeric: tabular-nums; color: var(--fg);
-  text-shadow: 0 4px 0 rgba(255,250,247,.8); }
-.brag .panel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.brag .score { font: 700 clamp(60px, 15vh, 112px)/.9 var(--display); font-variant-numeric: tabular-nums; color: var(--fg); text-shadow: 0 4px 0 rgba(255,250,247,.8); }
 .brag .score small { display: block; font: 700 14px var(--body); color: var(--muted); margin-top: 6px; text-shadow: none; }
+.brag .panel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
 .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-.chips span { border: 1px solid rgba(255,255,255,.8); background: rgba(255,250,247,.85); border-radius: 99px; padding: 4px 12px; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.chips span { border: 1px solid rgba(255,255,255,.8); background: rgba(255,250,247,.85); border-radius: 99px; padding: 4px 12px; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
 .brag .radar { flex: 1 1 0; min-height: 0; width: 100%; max-width: none; height: 100%; }
-.brag .line { color: var(--muted); margin: 0; font-size: 15px; }
-.brag .btn { font-size: 18px; padding: 15px; }
+.brag .line { color: var(--muted); margin: 0; font-size: 15px; font-weight: 700; }
+.brag .row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+.brag .btn { font-size: 17px; padding: 14px 10px; }
 .brag .fine { font-size: 11px; color: var(--muted); margin: 0; }
 </style>
 </head>
 <body>
-<div class="brag" id="brag">
-  <div class="kicker">Guess the Ethnicity</div>
-  <p class="rank" id="rank">How well do you read faces?</p>
+<div class="brag">
+  <button class="lang" id="lang" type="button" aria-label="Switch language"></button>
+  <div class="kicker" id="kicker"></div>
+  <p class="rank" id="rank"></p>
   <div class="score" id="score" hidden></div>
   <div class="card panel">
     <div class="chips" id="chips"></div>
     <svg class="radar" id="radar" viewBox="-185 -150 370 300" role="img" aria-label="Bingo rate by region" hidden></svg>
-    <p class="line" id="line">One face, front and side. Four options. 12 rounds.</p>
+    <p class="line" id="line"></p>
   </div>
-  <a class="btn" id="cta" href="index.html">Play now</a>
-  <p class="fine">All faces are AI-generated, not real people.</p>
+  <div class="row"><button class="btn" id="save" type="button" hidden></button><a class="btn ghost" id="try" href="index.html"></a></div>
+  <p class="fine" id="fine"></p>
 </div>
+<script src="i18n.js"></script>
 <script src="common.js"></script>
 <script>
+const $ = id => document.getElementById(id);
 const r = GTE.decode(location.search);
-if (r) {
-  const acc = Math.round(r.hits / r.total * 100);
-  document.getElementById('rank').textContent = GTE.tier(acc);
-  const s = document.getElementById('score'); s.hidden = false; s.innerHTML = `${r.score}<small>points</small>`;
-  document.getElementById('chips').innerHTML = `<span>${r.hits}/${r.total} bingos</span><span>${acc}%</span><span>${r.best} streak</span>`;
-  const svg = document.getElementById('radar'); svg.removeAttribute('hidden'); GTE.drawRadar(svg, r.byRegion);
-  const best = GTE.REGION_ORDER[r.byRegion.indexOf(Math.max(...r.byRegion))];
-  document.getElementById('line').textContent = `Strongest read: ${GTE.REGION_SHORT[best].replace('\n', ' ')}. Think you can beat ${r.score}?`;
-  document.getElementById('cta').textContent = 'Beat this score';
-  document.title = `${r.score} points · ${GTE.tier(acc)} · Guess the Ethnicity`;
+let lang = LANG.get();
+function render() {
+  const T = I18N[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  $('lang').textContent = T.toggle; $('kicker').textContent = T.kicker; $('fine').textContent = T.fine; $('try').textContent = T.tryIt;
+  $('try').href = 'index.html?l=' + lang;
+  if (!r) { $('rank').textContent = T.cardHook; $('line').textContent = T.cardBlurb; document.title = T.titlePlain; return; }
+  const acc = Math.round(r.hits / r.total * 100), rank = T.ranks[GTE.tierKey(acc)];
+  $('rank').textContent = rank;
+  $('score').hidden = false; $('score').innerHTML = `${r.score}<small>${T.points}</small>`;
+  $('chips').innerHTML = `<span>${T.bingos(r.hits, r.total)}</span><span>${acc}%</span><span>${T.streakChip(r.best)}</span>`;
+  const svg = $('radar'); svg.removeAttribute('hidden'); GTE.drawRadar(svg, r.byRegion, GTE.REGION_ORDER.map(k => T.regionsShort[k]));
+  const bestRegion = GTE.REGION_ORDER[r.byRegion.indexOf(Math.max(...r.byRegion))];
+  $('line').textContent = `${T.strongest(T.regions[bestRegion])} · ${T.screenshot}`;
+  $('save').hidden = false; $('save').textContent = T.save;
+  document.title = `${rank} · ${r.score} · ${T.titlePlain}`;
 }
+$('lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; LANG.set(lang); render(); };
+$('save').onclick = () => GTE.saveCard(r, I18N[lang]);
+render();
 </script>
 </body>
 </html>
