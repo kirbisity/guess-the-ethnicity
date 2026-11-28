@@ -129,11 +129,15 @@ h2 { font-size: 20px; margin: 16px 2px 10px; }
   transition: opacity .2s, transform .25s cubic-bezier(.2,1.6,.4,1); }
 .momo .bubble.off { opacity: 0; transform: scale(.6); }
 .momo .body-g { transform-origin: 60px 104px; animation: bob 2.6s ease-in-out infinite; }
-.momo .eyes-n { transform-origin: 60px 62px; animation: blink 4.2s infinite; }
+.momo .eyes-n { transform-origin: 60px 62px; animation: blink 4.2s infinite; transform-box: view-box; }
 .momo .eyes-h, .momo .eyes-s, .momo .tear, .momo .mouth-h, .momo .mouth-s, .momo .sweat { opacity: 0; }
-.momo .arm-l { transform-origin: 30px 78px; } .momo .arm-r { transform-origin: 90px 78px; }
-.momo .mirror { transform-origin: 60px 30px; animation: glint 3.4s ease-in-out infinite; }
-@keyframes bob { 0%, 100% { transform: translateY(0) scale(1, 1) } 50% { transform: translateY(-3px) scale(1.02, .98) } }
+.momo .arm-l { transform-origin: 30px 74px; } .momo .arm-r { transform-origin: 92px 76px; }
+.momo .fizz circle { animation: fizz 3.2s ease-in-out infinite; } .momo .fizz circle:nth-child(2) { animation-delay: -1.1s; } .momo .fizz circle:nth-child(3) { animation-delay: -2.2s; }
+@keyframes fizz { 0%, 100% { transform: translateY(0); opacity: .9 } 50% { transform: translateY(-6px); opacity: .5 } }
+.momo .tuft { transform-origin: 60px 30px; animation: sway 3s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+.momo .glass { animation: glint 3.4s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0) scale(1, 1) } 50% { transform: translateY(-5px) scale(1.03, .97) } }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
 @keyframes glint { 0%, 80%, 100% { opacity: .9 } 88% { opacity: 1; filter: brightness(1.4) } }
 /* happy: hop with squash, ^^ eyes, open smile, arms up */
@@ -150,7 +154,7 @@ h2 { font-size: 20px; margin: 16px 2px 10px; }
 .momo.sad .eyes-s, .momo.sad .mouth-s, .momo.sad .sweat { opacity: 1; }
 .momo.sad .tear { opacity: 1; animation: tear 1.2s ease-in .3s infinite; }
 .momo.sad .arm-l { transform: rotate(18deg); } .momo.sad .arm-r { transform: rotate(-18deg); }
-@keyframes slump { to { transform: translateY(5px) scale(1.06, .9) rotate(-4deg) } }
+@keyframes slump { to { transform: translateY(6px) scale(1.07, .88) rotate(-4deg) } }
 @keyframes tear { 0% { transform: translateY(0); opacity: 1 } 100% { transform: translateY(16px); opacity: 0 } }
 
 @media (min-width: 600px) { .views img { aspect-ratio: 480 / 430; } .peek { grid-template-columns: repeat(6, 1fr); } .misses { grid-template-columns: repeat(4, 1fr); } .momo svg { width: 120px; height: 120px; } }

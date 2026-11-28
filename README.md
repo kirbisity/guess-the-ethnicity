@@ -15,8 +15,8 @@ and the side, with four single-select options. A right answer is a bingo
   game are avoided. Labels that would also be correct (Nigerian for West
   African, Manchu for Chinese) are left out.
 - A mock medical screening: 12 "patients", diagnoses from Severe Face Blindness
-  to Walking Face ID (重度脸盲 … 行走的人脸识别), and Dr. Momo, a sand-mochi
-  mascot who cheers or droops with every answer.
+  to Walking Face ID (重度脸盲 … 行走的人脸识别), and Dr. Momo, a glossy soap-bubble
+  doctor with a magnifying glass who cheers or droops with every answer.
 - English / Chinese toggle (`i18n.js`), remembered per browser; `?l=zh` forces it.
 - Results: rank, score, bingo rate, best streak, six-region radar chart and the
   faces you missed. The end screen offers sharing and a 1080x1350 PNG to save
