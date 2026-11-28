@@ -1,8 +1,7 @@
 // Names for the "Hi, I'm …" tag, per group and gender: [English, Chinese].
 // The first name in each list is the default; each game picks one of the three at random.
 // Picked to be real, fitting names that are a little uncommon, and to avoid famous people.
-// Chinese, Japanese, Korean and Jurchen entries are full names (family name first).
-// Jurchen women: clan name plus a Chinese-style given name, as Jurchen elites often used.
+// Given names only, no family names.
 window.NAMES = {
   'british':             { m: [['Alistair', '阿利斯泰尔'], ['Barnaby', '巴纳比'], ['Rupert', '鲁珀特']],          w: [['Imogen', '伊莫金'], ['Rosalind', '罗莎琳德'], ['Philippa', '菲莉帕']] },
   'dutch':               { m: [['Maarten', '马尔滕'], ['Joris', '约里斯'], ['Thijmen', '泰门']],                  w: [['Femke', '芬克'], ['Marloes', '马卢斯'], ['Liselotte', '莉泽洛特']] },
@@ -18,11 +17,11 @@ window.NAMES = {
   'afghan':              { m: [['Shirzad', '希尔扎德'], ['Habibullah', '哈比布拉'], ['Samiullah', '萨米乌拉']],   w: [['Palwasha', '帕尔瓦莎'], ['Freshta', '弗蕾什塔'], ['Mursal', '穆尔萨尔']] },
   'iranian':             { m: [['Siavash', '夏沃什'], ['Bardia', '巴尔迪亚'], ['Farzin', '法尔津']],              w: [['Golnaz', '戈尔纳兹'], ['Setareh', '塞塔雷'], ['Shabnam', '莎布纳姆']] },
   'uzbek':               { m: [['Jasurbek', '贾苏尔别克'], ['Otabek', '奥塔别克'], ['Shohruh', '肖赫鲁赫']],      w: [['Gulnoza', '古尔诺扎'], ['Mohinur', '莫希努尔'], ['Zarina', '扎丽娜']] },
-  'chinese':             { m: [['Shen Zhiyuan', '沈知远'], ['Gu Yanchuan', '顾言川'], ['Xu Muyang', '许沐阳']],   w: [['Su Nianhe', '苏念禾'], ['Jiang Yining', '江以宁'], ['Wen Shuyao', '温书瑶']] },
-  'japanese':            { m: [['Hayase Sōma', '早濑苍真'], ['Yuzuki Minato', '柚木凑'], ['Akizuki Sakuya', '秋月朔也']], w: [['Minase Chiharu', '水濑千晴'], ['Shinomiya Tsumugi', '篠宫紬'], ['Tōdō Mio', '藤堂澪']] },
-  'korean':              { m: [['Kwon Do-ha', '权道夏'], ['Namgung Yul', '南宫律'], ['Shin Jae-won', '慎在原']], w: [['Yoon Seo-ha', '尹书夏'], ['Chu Da-eun', '秋多恩'], ['Ha Yun-seo', '河允书']] },
+  'chinese':             { m: [['Zhiyuan', '知远'], ['Yanchuan', '言川'], ['Muyang', '沐阳']],   w: [['Nianhe', '念禾'], ['Yining', '以宁'], ['Shuyao', '书瑶']] },
+  'japanese':            { m: [['Sōma', '苍真'], ['Minato', '凑'], ['Sakuya', '朔也']], w: [['Chiharu', '千晴'], ['Tsumugi', '紬'], ['Mio', '澪']] },
+  'korean':              { m: [['Do-ha', '道夏'], ['Yul', '律'], ['Jae-won', '在原']], w: [['Seo-ha', '书夏'], ['Da-eun', '多恩'], ['Yun-seo', '允书']] },
   'mongolian':           { m: [['Tömörbaatar', '图木尔巴特尔'], ['Enkhtaivan', '恩赫泰万'], ['Sükhbat', '苏赫巴特']], w: [['Solongo', '索伦高'], ['Ariunaa', '阿日温娜'], ['Nomin', '诺敏']] },
-  'jurchen':             { m: [['Jiagu Sali', '夹谷撒离'], ['Pucha Ali', '蒲察阿里'], ['Heshilie Husha', '纥石烈胡沙']], w: [['Tudan Lan', '徒单兰'], ['Pucha Yue', '蒲察月'], ['Wulinda Yun', '乌林答芸']] },
+  'jurchen':             { m: [['Sali', '撒离'], ['Ali', '阿里'], ['Husha', '胡沙']], w: [['Lan', '兰'], ['Yue', '月'], ['Yun', '芸']] },
   'filipino':            { m: [['Danilo', '达尼洛'], ['Rogelio', '罗赫略'], ['Bienvenido', '比恩韦尼多']],        w: [['Ligaya', '莉加亚'], ['Maricel', '玛丽塞尔'], ['Rosalinda', '罗莎琳达']] },
   'thai':                { m: [['Thanakorn', '塔纳功'], ['Phuwadol', '普瓦东'], ['Kittipong', '吉迪蓬']],          w: [['Kanokwan', '卡诺宛'], ['Rattana', '拉达娜'], ['Chanthira', '赞缇拉']] },
   'black-south-african': { m: [['Siyabonga', '西亚邦加'], ['Bongani', '邦加尼'], ['Mthunzi', '姆通齐']],          w: [['Nokuthula', '诺库图拉'], ['Zanele', '扎内勒'], ['Lindiwe', '琳迪薇']] },
